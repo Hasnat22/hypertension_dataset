@@ -9,129 +9,167 @@ import plotly.graph_objects as go
 
 
 # Dashboard settings
-st.set_page_config(page_title="HyperLens", page_icon="🫀", layout="wide")
+st.set_page_config(page_title="HYPERTENS", page_icon="🩺", layout="wide")
 
 # Dark theme and custom styling
 st.markdown("""
 <style>
-    /* Page background and layout */
-    :root { color-scheme: dark; }
+
+    /* Dark background */
+    :root {
+        color-scheme: dark;
+    }
 
     [data-testid="stAppViewContainer"],
     [data-testid="stApp"],
     [data-testid="stHeader"] {
-        background: #0B1120; color: #F1F5F9;
+        background-color: #0B1120;
+        color: white;
     }
 
-    .block-container { max-width: 1440px; padding-top: 2.5rem; }
+    /* Page size */
+    .block-container {
+        max-width: 1440px;
+        padding-top: 40px;
+    }
 
     /* Sidebar */
     [data-testid="stSidebar"] {
-        background: #101A2C; border-right: 1px solid #304159;
-        color: #F1F5F9;
+        background-color: #101A2C;
+        color: white;
     }
 
-    /* Text colours for dark mode */
-    [data-testid="stMarkdownContainer"] :is(p,h1,h2,h3,h4,li),
+    /* Text colours */
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3,
     [data-testid="stWidgetLabel"] p,
     [data-testid="stMetricLabel"] p,
     [data-testid="stExpander"] summary p {
-        color: #F1F5F9 !important;
+        color: white !important;
     }
 
-    [data-testid="stCaptionContainer"],
     [data-testid="stCaptionContainer"] p {
-        color: #B8C7DA !important; opacity: 1;
+        color: lightgrey !important;
     }
 
-    /* Dashboard banner */
+    /* Main banner */
     .hero {
-        position: relative; overflow: hidden;
-        background: linear-gradient(115deg,#162238 35%,#123C43);
-        border: 1px solid #34556A; border-left: 5px solid #2DD4BF;
-        border-radius: 20px; padding: 32px;
-        margin-bottom: 12px; color: #F1F5F9;
+        background-color: #162238;
+        border-left: 5px solid #2DD4BF;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 15px;
     }
 
-    .hero small { color: #5EEAD4; letter-spacing: 2px; font-weight: 700; }
     .hero h1 {
-        font-size: 3rem; letter-spacing: -2px;
-        margin: 10px 0; color: #F1F5F9 !important;
+        font-size: 40px;
+        color: white !important;
     }
-    .hero p { color: #C4D9E4 !important; margin: 0; }
 
-    /* Metric cards and charts */
+    .hero small {
+        color: #2DD4BF;
+    }
+
+    .hero p {
+        color: lightgrey !important;
+    }
+
+    /* Metric cards */
     [data-testid="stMetric"] {
-        background: #162238; border: 1px solid #304159;
+        background-color: #162238;
+        border: 1px solid #304159;
         border-top: 3px solid #2DD4BF;
-        padding: 20px; border-radius: 14px;
+        padding: 20px;
+        border-radius: 10px;
     }
 
     [data-testid="stMetricValue"] {
-        color: #F1F5F9 !important; font-weight: 700;
+        color: white !important;
     }
 
-    [data-testid="stMetricLabel"] p { color: #B8C7DA !important; }
-
+    /* Charts */
     [data-testid="stPlotlyChart"] {
-        background: #162238; border: 1px solid #304159;
-        border-radius: 16px; padding: 10px;
+        background-color: #162238;
+        border: 1px solid #304159;
+        border-radius: 10px;
+        padding: 10px;
     }
 
-    /* Navigation tabs */
+    /* Tabs */
     [data-testid="stTabs"] [role="tablist"] {
-        gap: 6px; background: #101A2C;
-        padding: 6px; border-radius: 12px;
+        background-color: #101A2C;
+        padding: 5px;
     }
 
     [data-testid="stTabs"] [role="tab"] {
-        color: #C4D1E2 !important; padding: 8px 12px;
-        border-radius: 8px; font-weight: 600;
+        color: white !important;
+        padding: 10px;
     }
-
-    [data-testid="stTabs"] [role="tab"] p { color: inherit !important; }
 
     [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
-        background: #21434B; color: #5EEAD4 !important;
+        background-color: #21434B;
+        color: #2DD4BF !important;
     }
 
-    [data-baseweb="tab-highlight"] { background: #2DD4BF !important; }
+    [data-baseweb="tab-highlight"] {
+        background-color: #2DD4BF !important;
+    }
 
-    /* Cohort filters */
+    /* Filters */
     .st-key-cohort_filters {
-        background: #162238; border: 1px solid #304159;
-        border-radius: 16px; padding: 14px;
+        background-color: #162238;
+        padding: 15px;
+        border-radius: 10px;
     }
 
     .st-key-cohort_filters [data-testid="stCheckbox"] {
-        background: #1D2C43; border-radius: 8px; padding: 6px 10px;
+        background-color: #1D2C43;
+        padding: 8px;
+        border-radius: 5px;
     }
 
     .st-key-cohort_filters [role="slider"] {
-        background: #2DD4BF !important;
+        background-color: #2DD4BF !important;
         border-color: #2DD4BF !important;
     }
 
-    hr { border-color: #304159 !important; }
+    /* Cohort section */
+    .cohort-heading {
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+    }
 
-    .cohort-heading { font-size: 20px; font-weight: 700; color: #F1F5F9; }
-    .cohort-description { font-size: 12px; color: #B8C7DA; }
+    .cohort-description {
+        font-size: 12px;
+        color: lightgrey;
+    }
 
     .cohort-result {
-        background: #123C43; border: 1px solid #36766F;
-        border-radius: 12px; padding: 14px;
-        text-align: center; color: #99F6E4;
+        background-color: #123C43;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        color: white;
     }
 
     /* Download button */
     [data-testid="stDownloadButton"] button {
-        background: #2DD4BF; border: 1px solid #2DD4BF;
-        color: #0B1120; font-weight: 700;
+        background-color: #2DD4BF;
+        border: 1px solid #2DD4BF;
+        color: black;
     }
 
     [data-testid="stDownloadButton"] button p {
-        color: #0B1120 !important;
+        color: black !important;
     }
+
+    hr {
+        border-color: #304159;
+    }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -242,13 +280,12 @@ def note(meaning, limit, next_step):
 
 
 # Sidebar and cohort filters
-st.sidebar.title("🫀 HyperLens")
-st.sidebar.caption("RESEARCH ANALYTICS / CMP7005")
+st.sidebar.title("🩺 HYPERTENS SIDEBAR")
 st.sidebar.divider()
 
-with st.sidebar.container(key="cohort_filters"):
+with st.sidebar.container(key="Cohort Filters"):
     st.markdown("""
-        <div class="cohort-heading">Cohort filters</div>
+        <div class="cohort-heading">Filters</div>
         <div class="cohort-description">Customise your research cohort</div>
     """, unsafe_allow_html=True)
 
@@ -297,18 +334,11 @@ with st.sidebar.container(key="cohort_filters"):
 # Main dashboard heading
 st.markdown("""
 <div class="hero">
-    <small>HYPERLENS / CLINICAL RESEARCH STUDIO</small>
-    <h1>HyperLens</h1>
-    <p>Beyond blood pressure · Explore patterns, not predictions</p>
+    <small>HYPERTENS / CLINICAL RESEARCH STUDIO</small>
+    <h1>🩺 HYPERTENS DASHBOARD</h1>
+    <p>Explore patterns, not predictions</p>
 </div>
 """, unsafe_allow_html=True)
-
-st.caption(
-    "Empty selections may show blank charts or nan "
-    "(no available percentage). "
-    "Expand the sidebar filters to see more records."
-)
-
 
 # Dashboard tabs
 tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
@@ -673,7 +703,5 @@ with tab7:
 st.divider()
 
 st.caption(
-    "HyperLens · CMP7005 · Educational exploratory analytics only. "
-    "Not a diagnostic or clinical risk prediction tool. "
-    "Associations do not establish causation."
+    "HYPERTENS · CMP7005 · CREATED BY ~ SYED HASNAT HUSSAIN"
 )
